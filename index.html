@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Promise Day</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+/* BACKGROUND IMAGE WITH BLUR */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: url("pr.jpg") center/cover no-repeat;
+    filter: blur(8px);
+    transform: scale(1.1);
+    z-index: -1;
+}
+
+/* DARK OVERLAY */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: -1;
+}
+
+.page {
+    display: none;
+    text-align: center;
+    max-width: 380px;
+    padding: 30px;
+}
+
+.page.active {
+    display: block;
+}
+
+.text {
+    font-size: 22px;
+    line-height: 1.7;
+    min-height: 80px;
+    opacity: 0;
+    animation: fadeIn 1.5s forwards;
+}
+
+.hand {
+    font-family: 'Pacifico', cursive;
+    font-size: 26px;
+}
+
+button {
+    margin-top: 30px;
+    padding: 10px 26px;
+    border: none;
+    border-radius: 25px;
+    background: #ff5e8e;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- AUDIO -->
+<audio id="bgMusic" preload="auto">
+    <source src="psong.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1" style="color: aquamarine;">
+    <div class="text" style="animation-delay:0.5s">
+        Yes. Today is the promise day
+    </div>
+
+    <div class="text" style="animation-delay:2s">
+        I want to promise you something,
+    </div>
+
+    <div class="text" style="animation-delay:3.5s">
+        Wanna hear it?
+    </div>
+
+    <button onclick="nextPage()">Continue →</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2" style="color: aquamarine;">
+    <div class="text">
+        உன் கனவுகள் நிஜமாக எனையே தருவேன்.<br><br>
+        உன் வாழ்வு மண்ணில் நீள என் உயிர் தருவேன்.<br><br>
+        காதல் கணவா உந்தன் கரம் விடமாட்டேன்
+சத்தியம், சத்தியம் இது சத்தியமே.
+    </div>
+
+    <div class="hand" style="margin-top:30px; opacity:0; animation: fadeIn 2s forwards; animation-delay:2.5s;">
+        Happy Promise Day 🤍
+    </div>
+</div>
+
+<script>
+const music = document.getElementById("bgMusic");
+
+function nextPage() {
+    // 🔊 FORCE PLAY WITH USER INTERACTION
+    music.muted = false;
+    music.volume = 1;
+
+    const playPromise = music.play();
+    if (playPromise !== undefined) {
+        playPromise.catch(err => {
+            console.log("Audio blocked:", err);
+        });
+    }
+
+    document.getElementById("page1").classList.remove("active");
+    document.getElementById("page2").classList.add("active");
+}
+</script>
+
+</body>
+</html>
